@@ -3,103 +3,114 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Payment Information</title>
-    <link
-      href="https://fonts.googleapis.com/css?family=Roboto:400,500,700"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-    />
+    <title>Checkout — Payment Method</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
   </head>
-  <body class="bg-light py-5">
-    <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-12 col-md-8 col-lg-6">
-          <div class="bg-white rounded p-4 shadow-sm mb-4">
-            <h1 class="fw-bold mb-4">Payment </h1>
 
-            <form class="js-payment-form">
-              <div class="mb-3">
-                <label
-                  class="form-label text-uppercase small fw-semibold text-secondary"
-                  for="cardNumber"
-                  >Card Number</label
-                >
-                <input
-                  type="text"
-                  id="cardNumber"
-                  class="form-control js-card-number"
-                  placeholder="•••• •••• •••• ••••"
-                  maxlength="19"
-                  autocomplete="off"
-                />
-              </div>
+  <body class="bg-light py-4">
+    <div class="container" style="max-width:1100px">
 
+      <ul class="breadcrumb__list d-flex align-items-center list-unstyled mb-0 gap-1 small text-secondary py-2">
+        <li class="breadcrumb__list_item"><a href="#" class="breadcrumb__link text-secondary text-decoration-none">Cart</a></li>
+        <li class="breadcrumb__list_item">-</li>
+        <li class="breadcrumb__list_item"><a href="#" class="breadcrumb__link text-secondary text-decoration-none">Customer Information</a></li>
+        <li class="breadcrumb__list_item">-</li>
+        <li class="breadcrumb__list_item"><a href="#" class="breadcrumb__link text-secondary text-decoration-none">Shipping Method</a></li>
+        <li class="breadcrumb__list_item">-</li>
+        <li class="breadcrumb__list_item fw-semibold text-dark">Payment Method</li>
+      </ul>
+
+      <div class="row g-4 align-items-start">
+
+        <div class="col-lg-8 order-2 order-lg-1">
+
+          <div class="payment__card bg-white rounded shadow-sm p-4 mb-3">
+            <h1 class="payment__title fw-bold mb-4">Payment information</h1>
+
+            <form class="js-payment-form" id="paymentForm">
               <div class="mb-3">
-                <label
-                  class="form-label text-uppercase small fw-semibold text-secondary"
-                  for="cardHolder"
-                  >Card Holder</label
-                >
-                <input
-                  type="text"
-                  id="cardHolder"
-                  class="form-control js-card-holder"
-                  placeholder="Michael Jordan"
-                  autocomplete="off"
-                />
+                <label class="payment__label form-label text-uppercase small fw-semibold text-secondary" for="cardNumber">Card Number</label>
+                <input type="text" id="cardNumber" class="payment__input form-control js-card-number" placeholder="•••• •••• •••• ••••" maxlength="19" autocomplete="off" />
               </div>
 
               <div class="row g-3 mb-3">
-                <div class="col-6">
-                  <label
-                    class="form-label text-uppercase small fw-semibold text-secondary"
-                    for="expDate"
-                    >Exp. Date</label
-                  >
-                  <input
-                    type="text"
-                    id="expDate"
-                    class="form-control js-exp-date"
-                    placeholder="03/19"
-                    maxlength="5"
-                    autocomplete="off"
-                  />
+                <div class="col-12 col-sm-6">
+                  <label class="payment__label form-label text-uppercase small fw-semibold text-secondary" for="cardHolder">Card Holder</label>
+                  <input type="text" id="cardHolder" class="payment__input form-control js-card-holder" placeholder="Michael Jordan" autocomplete="off" />
                 </div>
-                <div class="col-6">
-                  <label
-                    class="form-label text-uppercase small fw-semibold text-secondary"
-                    for="cvc"
-                    >CVC</label
-                  >
-                  <input
-                    type="password"
-                    id="cvc"
-                    class="form-control js-cvc"
-                    placeholder="•••"
-                    maxlength="3"
-                    autocomplete="off"
-                  />
+                <div class="col-6 col-sm-3">
+                  <label class="payment__label form-label text-uppercase small fw-semibold text-secondary" for="expDate">Exp. Date</label>
+                  <input type="text" id="expDate" class="payment__input form-control js-exp-date" placeholder="03/19" maxlength="5" autocomplete="off" />
+                </div>
+                <div class="col-6 col-sm-3">
+                  <label class="payment__label form-label text-uppercase small fw-semibold text-secondary" for="cvc">CVC</label>
+                  <input type="password" id="cvc" class="payment__input form-control js-cvc" placeholder="•••" maxlength="3" autocomplete="off" />
                 </div>
               </div>
 
-              <button type="submit" class="btn btn-primary w-100">
-                Submit Payment
-              </button>
             </form>
           </div>
 
-          <div class="bg-white rounded p-4 shadow-sm">
-            <h2 class="fw-bold mb-3">Database</h2>
+          <div class="billing__card bg-white rounded shadow-sm p-4 mb-3">
+            <h2 class="billing__title fw-bold mb-3">Billing address</h2>
+            <ul class="billing__list list-unstyled mb-0">
+              <li class="billing__list_item d-flex align-items-center gap-3 py-3 border-bottom">
+                <input class="billing__radio form-check-input mt-0" type="radio" name="billing" id="billingSame" />
+                <label class="billing__text form-check-label" for="billingSame">Same as the shipping address</label>
+              </li>
+              <li class="billing__list_item d-flex align-items-center gap-3 py-3">
+                <input class="billing__radio form-check-input mt-0" type="radio" name="billing" id="billingDiff" />
+                <label class="billing__text form-check-label" for="billingDiff">Use a different billing address</label>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer__actions d-flex align-items-center justify-content-between py-3">
+            <a href="#" class="footer__link text-primary text-decoration-none small"> Return to shipping method</a>
+            <button type="submit" form="paymentForm" class="footer__btn btn btn-primary px-4 py-2">Complete order</button>
+          </div>
+
+        </div>
+
+        <div class="col-lg-4 order-1 order-lg-2">
+
+          <div class="summary__card bg-white rounded shadow-sm p-4 mb-3">
+            <ul class="summary__list list-unstyled mb-0">
+              <li class="summary__list_item d-flex align-items-center gap-3 pb-3 border-bottom">
+                <div class="summary__img_wrap position-relative">
+                  <img src="./img/order.jpg" alt="Chocolate bar" class="summary__img rounded border" style="width:48px;height:48px;object-fit:cover" />
+                  <span class="summary__badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-primary">2</span>
+                </div>
+                <span class="summary__product_name flex-grow-1 fw-medium small">Chocolate bar</span>
+                <span class="summary__product_price fw-semibold small">$2.49</span>
+              </li>
+              <li class="summary__list_item d-flex justify-content-between py-2">
+                <span class="summary__label text-secondary small">Subtotal</span>
+                <span class="summary__value small">$4.98</span>
+              </li>
+              <li class="summary__list_item d-flex justify-content-between pb-2 border-bottom">
+                <span class="summary__label text-secondary small">Shipping</span>
+                <span class="summary__value small">$3.00</span>
+              </li>
+              <li class="summary__list_item d-flex justify-content-between pt-3">
+                <span class="summary__total_label fw-semibold">Total</span>
+                <span class="summary__total_value fw-bold fs-5">$7.98</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="database__card bg-white rounded shadow-sm p-4 order-3 order-lg-2">
+            <h2 class="database__title fw-bold mb-3">Database</h2>
             <div class="js-database-output">
-              <p class="text-secondary">
-              </p>
+              <p class="database__text text-secondary"></p>
             </div>
           </div>
+
         </div>
+
       </div>
+
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
